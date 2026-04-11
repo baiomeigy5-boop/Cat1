@@ -1,4 +1,4 @@
-# Generated for Clash Verge - 電腦版修正版
+# Generated for Clash Verge - 2026-04-11 更新版(V2 GY6)
 mode: rule
 mixed-port: 7897
 socks-port: 7898
@@ -33,41 +33,28 @@ dns:
 proxy-providers:
   shanhuyun:
     type: http
-    # 已更新為您最新的連結
-    url: "https://scdy03.scsub.com/apiv2/vit54mcdyrrhzh39?clash=1&extend=1"
+    # 已更新為您最新的訂閱連結
+    url: "https://resourcemap.lol/sub?token=ufxu1TWXl81teDy-acfELFE1LMAEAp0QbiFXbDw--Lw&type=clash&protocol=ss2022&use=foreign&rule=default"
+    # 設定為 0，禁用定時自動更新
     interval: 0
-    path: ./providers/airport.yaml
-    # 移除容易報錯的 header 區塊，確保兼容性
-    filter: "(?i)新加坡|日本"
+    path: ./providers/shanhuyun.yaml
     health-check:
       enable: true
       url: "https://www.gstatic.com/generate_204"
       interval: 300
 
 proxy-groups:
-# 🇸🇬 新加坡 - 篩選 01 到 10
+# 🇸🇬 新加坡 - 篩選 Singapore 01 到 05
 - name: 🇸🇬 新加坡
   type: fallback
   use: [shanhuyun]
-  filter: "新加坡-(0[1-9]|10)$"
+  filter: "Singapore 0[1-5]"
   url: "https://www.gstatic.com/generate_204"
   interval: 15
 
-# 🇯🇵 日本 - 篩選 01 到 10
+# 🇯🇵 日本 - 篩選 Japan 01 到 05
 - name: 🇯🇵 日本
   type: fallback
   use: [shanhuyun]
-  filter: "日本-(0[1-9]|10)$"
-  url: "https://www.gstatic.com/generate_204"
-  interval: 15
-
-# 🚀 出口選擇
-- name: 🚀 Proxy
-  type: select
-  proxies:
-  - 🇸🇬 新加坡
-  - 🇯🇵 日本
-  - DIRECT
-
-rules:
-- MATCH,🚀 Proxy
+  filter: "Japan 0[1-5]"
+  url: "
